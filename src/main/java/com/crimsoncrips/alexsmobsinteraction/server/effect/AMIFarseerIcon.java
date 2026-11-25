@@ -14,7 +14,7 @@ public class AMIFarseerIcon extends MobEffect {
     }
 
     public String getDescriptionId() {
-        if (AlexsMobsInteraction.COMMON_CONFIG.FARSEER_ALTERING_ENABLED.get()) {
+        if (!AlexsMobsInteraction.serverConfigsLoaded() || AlexsMobsInteraction.COMMON_CONFIG.FARSEER_ALTERING_ENABLED.get()) {
             return "effect.alexsmobsinteraction.farseer_icon.title";
         } else {
             return "misc.alexsmobsinteraction.feature_disabled";

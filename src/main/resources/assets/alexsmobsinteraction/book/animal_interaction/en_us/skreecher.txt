@@ -1,0 +1,8 @@
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+Skreecher souls used on a Skreecher block let it spawn Wardens.
+<NEWLINE>
+The new Skreeching effect summons a Warden on you just as it wears off.
+

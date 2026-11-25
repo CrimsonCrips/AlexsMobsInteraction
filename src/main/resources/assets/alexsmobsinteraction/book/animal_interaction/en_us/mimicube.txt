@@ -1,0 +1,8 @@
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+Mimicubes try to mimic the chat of the players they target, their words floating above them.
+<NEWLINE>
+Feeding a Mimicube Mimicream gives it a chance to split in two, a chance that grows after every failed attempt.
+

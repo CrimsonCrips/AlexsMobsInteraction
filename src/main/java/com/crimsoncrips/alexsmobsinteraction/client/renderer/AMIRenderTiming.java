@@ -1,7 +1,7 @@
 package com.crimsoncrips.alexsmobsinteraction.client.renderer;
 
+import com.crimsoncrips.alexsmobsinteraction.server.AMIAttachments;
 import com.crimsoncrips.alexsmobsinteraction.AlexsMobsInteraction;
-import com.crimsoncrips.alexsmobsinteraction.misc.interfaces.FarseerFx;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.api.distmarker.Dist;
@@ -14,6 +14,7 @@ import static com.crimsoncrips.alexsmobsinteraction.client.renderer.AMIRendering
 
 @Mod.EventBusSubscriber(modid = AlexsMobsInteraction.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class AMIRenderTiming {
+    private static final float STALK_VISUAL_INTENSITY = 1.5F;
     private static long LAST_TIME = 0;
 
     @SubscribeEvent
@@ -27,7 +28,7 @@ public class AMIRenderTiming {
             }
 
             if (Minecraft.getInstance().player != null){
-                STALK_PROGRESS = ((FarseerFx)Minecraft.getInstance().player).getStalkTime();
+                STALK_PROGRESS = AMIAttachments.getData(Minecraft.getInstance().player, AMIAttachments.STALK_TIME) * STALK_VISUAL_INTENSITY;
             }
         }
 

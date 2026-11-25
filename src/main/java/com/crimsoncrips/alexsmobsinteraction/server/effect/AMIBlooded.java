@@ -22,7 +22,7 @@ public class AMIBlooded extends MobEffect {
     }
 
     public String getDescriptionId() {
-        if (AlexsMobsInteraction.COMMON_CONFIG.HEMOGENICISM_ENABLED.get()) {
+        if (!AlexsMobsInteraction.serverConfigsLoaded() || AlexsMobsInteraction.COMMON_CONFIG.HEMOGENICISM_ENABLED.get()) {
             return "effect.alexsmobsinteraction.blooded.title";
         } else {
             return "misc.alexsmobsinteraction.feature_disabled";
@@ -33,6 +33,7 @@ public class AMIBlooded extends MobEffect {
         if (AlexsMobsInteraction.COMMON_CONFIG.HEMOGENICISM_ENABLED.get()){
             AMIUtils.awardAdvancement(entity, "blooded", "blood");
         }
+        return;
     }
 
     public boolean isDurationEffectTick(int duration, int amplifier) {

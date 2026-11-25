@@ -1,0 +1,10 @@
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+Gusters bring new interactions along with the new Gusting effect.
+<NEWLINE>
+Gusters are immune to arrows, catching them in their winds and flinging them back at whoever shot them. Anyone under the Gusting effect can do the same.
+<NEWLINE>
+Armor weighs you down against a Guster's lift, unless your chestplate has Lightweight.
+

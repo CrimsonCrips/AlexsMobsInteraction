@@ -13,6 +13,8 @@ public class AMIItemRegistry {
     public static final RegistryObject<Item> EGGS = DEF_REG.register("eggs", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> MUTATE_ITEMS = DEF_REG.register("mutate_items", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
 
+    public static final RegistryObject<Item> ASCENDER = DEF_REG.register("ascender", () -> new ItemAscender(new Item.Properties().stacksTo(1)));
+
     public static final RegistryObject<Item> ASMON_CROWN = DEF_REG.register("asmon_crown", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
 
 }

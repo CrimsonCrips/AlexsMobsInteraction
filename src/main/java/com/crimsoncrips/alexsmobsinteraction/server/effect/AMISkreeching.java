@@ -30,9 +30,8 @@ import java.util.List;
 
 public class AMISkreeching extends MobEffect {
 
-    private int lastDuration = -1;
-
-    private float damage = 1;
+    private static final float BASE_DAMAGE = 1.0F;
+    private static final float DAMAGE_GROWTH = 1.1F;
 
     public AMISkreeching() {
         super(MobEffectCategory.HARMFUL, 0X142d40);
@@ -45,6 +44,10 @@ public class AMISkreeching extends MobEffect {
             return;
         if (!(entity instanceof Player))
             return;
+        MobEffectInstance skreeching = entity.getEffect(AMIEffects.SKREECHING.get());
+        if (skreeching == null)
+            return;
+        int lastDuration = skreeching.getDuration();
 
         if (lastDuration == 100 || lastDuration == 95 || lastDuration == 90 || lastDuration == 85) {
             entity.playSound(AMSoundRegistry.SKREECHER_CALL.get(),1 * 3F,1);
@@ -58,17 +61,16 @@ public class AMISkreeching extends MobEffect {
                 default -> SoundEvents.WARDEN_NEARBY_CLOSEST;
             };
             level.playSound(null,entity.getOnPos(),soundEvents, SoundSource.AMBIENT, 1, -1);
-            entity.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0));
+            entity.addEffect(new MobEffectInstance(MobEffects.DARKNESS, AMIUtils.seconds(3), 0));
         }
 
         if (lastDuration <= 1){
             if (!entity.onGround()){
                 level.playSound(null,entity.getOnPos(),SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.AMBIENT, 2, 1);
-                entity.hurt(entity.damageSources().generic(),damage);
-                damage = damage * 1.1F;
+                entity.hurt(entity.damageSources().generic(), BASE_DAMAGE * (float) Math.pow(DAMAGE_GROWTH, amplifier));
                 AMIUtils.addParticlesAroundSelf(ParticleTypes.SCULK_SOUL,entity,50,0.1);
                 entity.removeEffect(AMIEffects.SKREECHING.get());
-                entity.addEffect(new MobEffectInstance(AMIEffects.SKREECHING.get(), 200, 0));
+                entity.addEffect(new MobEffectInstance(AMIEffects.SKREECHING.get(), AMIUtils.seconds(10), amplifier + 1));
             } else {
                 RandomSource random = entity.getRandom();
                 for (int x = 0; x < 5; x++){
@@ -91,25 +93,24 @@ public class AMISkreeching extends MobEffect {
                     if (entityToSpawn instanceof Warden warden) {
                         entity.removeEffect(AMIEffects.SKREECHING.get());
                         warden.setTarget(entity);
-                        final CompoundTag emptyNbt = new CompoundTag();
-                        warden.addAdditionalSaveData(emptyNbt);
-                        emptyNbt.putString("DeathLootTable", BuiltInLootTables.EMPTY.toString());
+                        final CompoundTag lootTag = new CompoundTag();
+                        lootTag.putString("DeathLootTable", BuiltInLootTables.EMPTY.toString());
+                        warden.readAdditionalSaveData(lootTag);
                         warden.skipDropExperience();
                         AMIUtils.awardAdvancement(entity, "day_of_judgement", "judgement");
                     }
                 }
             }
         }
-
+        return;
     }
 
     public boolean isDurationEffectTick(int duration, int amplifier) {
-        lastDuration = duration;
         return duration > 0;
     }
 
     public String getDescriptionId() {
-        if (AlexsMobsInteraction.COMMON_CONFIG.SKREECH_YOUR_LAST_ENABLED.get()) {
+        if (!AlexsMobsInteraction.serverConfigsLoaded() || AlexsMobsInteraction.COMMON_CONFIG.SKREECH_YOUR_LAST_ENABLED.get()) {
             return "effect.alexsmobsinteraction.skreeching.title";
         } else {
             return "misc.alexsmobsinteraction.feature_disabled";

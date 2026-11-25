@@ -1,0 +1,12 @@
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+Food Effects: animals that snatch food also get its effects.
+<NEWLINE>
+Egg Protection: egg-laying animals attack anyone holding their eggs.
+<NEWLINE>
+Tamed Friendlies: tamed animals act more passively.
+<NEWLINE>
+Combustible: oiled players catch fire more easily near hot blocks (Soul Fire).
+

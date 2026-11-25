@@ -1,0 +1,7 @@
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+A Bald Eagle being controlled can drop bombs onto the area it is targeting (with Alex's Caves).
+<NEWLINE>
+New Targets: Bald Eagle. (only those below a fifth of their health)
+

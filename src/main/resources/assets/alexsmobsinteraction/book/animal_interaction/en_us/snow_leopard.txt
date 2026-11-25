@@ -1,0 +1,8 @@
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+Prey hunted by a Snow Leopard can drop items related to it.
+<NEWLINE>
+Snow Leopards hunt weaker Moose, and may mistake players wearing moose headgear for one.
+

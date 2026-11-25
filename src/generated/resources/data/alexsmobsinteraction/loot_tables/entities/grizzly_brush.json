@@ -18,7 +18,7 @@
             }
           ],
           "name": "alexsmobs:bear_fur",
-          "weight": 100
+          "weight": 1000
         },
         {
           "type": "minecraft:item",

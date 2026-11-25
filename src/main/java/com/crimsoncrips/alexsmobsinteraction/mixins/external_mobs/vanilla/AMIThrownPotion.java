@@ -1,6 +1,7 @@
 package com.crimsoncrips.alexsmobsinteraction.mixins.external_mobs.vanilla;
 
 import com.crimsoncrips.alexsmobsinteraction.AlexsMobsInteraction;
+import com.crimsoncrips.alexsmobsinteraction.misc.AMIUtils;
 import com.crimsoncrips.alexsmobsinteraction.server.effect.AMIEffects;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EntityType;
@@ -23,18 +24,14 @@ public abstract class AMIThrownPotion extends ThrowableItemProjectile {
     }
 
     @Inject(method = "applyWater", at = @At("TAIL"))
-    private void applyWater(CallbackInfo ci) {
+    private void alexsMobsInteraction$applyWater(CallbackInfo ci) {
 
         for (LivingEntity livingentity : this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(4.0D, 2.0D, 4.0D))) {
             double d0 = this.distanceToSqr(livingentity);
             if (d0 < 16.0D) {
 
                 if (AlexsMobsInteraction.COMMON_CONFIG.HEMOGENICISM_ENABLED.get()){
-                    MobEffectInstance blooded = livingentity.getEffect(AMIEffects.BLOODED.get());
-                    if (blooded != null){
-                        livingentity.removeEffect(AMIEffects.BLOODED.get());
-                        livingentity.addEffect(new MobEffectInstance(AMIEffects.BLOODED.get(), blooded.getDuration() - 300, blooded.getAmplifier()));
-                    }
+                    AMIUtils.washBlood(livingentity);
                 }
             }
         }

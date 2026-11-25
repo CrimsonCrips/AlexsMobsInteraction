@@ -11,7 +11,6 @@ public class AMISoundRegistry {
     public static final DeferredRegister<SoundEvent> DEF_REG = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, AlexsMobsInteraction.MODID);
 
 
-    public static final RegistryObject<SoundEvent> BANANA_SLIP = createSoundEvent("banana_slip");
 
     private static RegistryObject<SoundEvent> createSoundEvent(final String soundName) {
         return DEF_REG.register(soundName, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(AlexsMobsInteraction.MODID, soundName)));

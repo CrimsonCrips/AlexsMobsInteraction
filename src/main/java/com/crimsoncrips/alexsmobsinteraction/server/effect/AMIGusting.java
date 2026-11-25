@@ -17,19 +17,11 @@ import net.minecraft.world.level.Level;
 
 public class AMIGusting extends MobEffect {
 
-    private int timer;
+    private static final int GUST_INTERVAL = AMIUtils.seconds(2);
 
     public AMIGusting() {
         super(MobEffectCategory.BENEFICIAL, 0Xfae6af);
         this.addAttributeModifier(Attributes.MOVEMENT_SPEED, "9015e1e9-ce4f-4bfa-ad17-b64d01056aa6", 0.35000000596046448, AttributeModifier.Operation.MULTIPLY_BASE);
-    }
-
-    public void removeAttributeModifiers(LivingEntity entityLivingBaseIn, AttributeMap attributeMapIn, int amplifier) {
-        super.removeAttributeModifiers(entityLivingBaseIn, attributeMapIn, amplifier);
-    }
-
-    public void addAttributeModifiers(LivingEntity entityLivingBaseIn, AttributeMap attributeMapIn, int amplifier) {
-        super.addAttributeModifiers(entityLivingBaseIn, attributeMapIn, amplifier);
     }
 
     public void applyEffectTick(LivingEntity entity, int amplifier) {
@@ -44,13 +36,9 @@ public class AMIGusting extends MobEffect {
                 level.addParticle(AMParticleRegistry.GUSTER_SAND_SPIN.get(), entity.getX() + (double) f1, entity.getY(), entity.getZ() + (double) f2, entity.getX(), entity.getY() + entity.getRandom().nextFloat() * entity.getBbHeight() + 0.2F, entity.getZ());
             }
         }
-        if (timer < 0){
-            timer = 40;
-        }
-        timer--;
         if (level.isClientSide)
             return;
-        if(timer == 39 && entity instanceof Player){
+        if(entity.tickCount % GUST_INTERVAL == 0 && entity instanceof Player){
             int z = 1;
             for (int x = -2; x != 2; x ++) {
                 if (x > -2) {
@@ -64,6 +52,7 @@ public class AMIGusting extends MobEffect {
                 }
             }
         }
+        return;
     }
 
     public boolean isDurationEffectTick(int duration, int amplifier) {
@@ -71,7 +60,7 @@ public class AMIGusting extends MobEffect {
     }
 
     public String getDescriptionId() {
-        if (AlexsMobsInteraction.COMMON_CONFIG.GUSTING_ENABLED.get()) {
+        if (!AlexsMobsInteraction.serverConfigsLoaded() || AlexsMobsInteraction.COMMON_CONFIG.GUSTING_ENABLED.get()) {
             return "effect.alexsmobsinteraction.gusting.title";
         } else {
             return "misc.alexsmobsinteraction.feature_disabled";

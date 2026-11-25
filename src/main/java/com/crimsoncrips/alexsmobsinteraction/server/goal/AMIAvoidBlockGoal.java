@@ -14,6 +14,7 @@ import java.util.Optional;
 import java.util.function.Predicate;
 
 public class AMIAvoidBlockGoal extends Goal {
+    private static final int SEARCH_CHANCE = 10;
     protected final PathfinderMob mob;
     private final double walkSpeedModifier;
     private final double sprintSpeedModifier;
@@ -26,9 +27,6 @@ public class AMIAvoidBlockGoal extends Goal {
     @Nullable
     protected BlockPos toAvoid;
 
-    /**
-     * Goal that helps mobs avoid mobs of a specific class
-     */
     public AMIAvoidBlockGoal(PathfinderMob pMob, float pMaxDistance, double pWalkSpeedModifier, double pSprintSpeedModifier, Predicate<BlockPos> posFilter) {
         this.mob = pMob;
         this.maxDist = pMaxDistance;
@@ -39,11 +37,9 @@ public class AMIAvoidBlockGoal extends Goal {
         this.setFlags(EnumSet.of(Flag.MOVE));
     }
 
-    /**
-     * Returns whether execution should begin. You can also read and cache any state necessary for execution in this
-     * method as well.
-     */
     public boolean canUse() {
+        if (this.mob.getRandom().nextInt(SEARCH_CHANCE) != 0)
+            return false;
         Optional<BlockPos> blockPos = BlockPos.findClosestMatch(this.mob.blockPosition(), 8, 4, posFilter);
         if (blockPos.isPresent()) {
             Vec3 posAway = DefaultRandomPos.getPosAway(mob, 16, 7, blockPos.get().getCenter());
@@ -58,30 +54,18 @@ public class AMIAvoidBlockGoal extends Goal {
         return false;
     }
 
-    /**
-     * Returns whether an in-progress EntityAMIBase should continue executing
-     */
     public boolean canContinueToUse() {
         return !this.pathNav.isDone();
     }
 
-    /**
-     * Execute a one shot task or start executing a continuous task
-     */
     public void start() {
         this.pathNav.moveTo(this.path, this.walkSpeedModifier);
     }
 
-    /**
-     * Reset the task's internal state. Called when this task is interrupted by another one
-     */
     public void stop() {
         this.toAvoid = null;
     }
 
-    /**
-     * Keep ticking a continuous task that has already been started
-     */
     public void tick() {
         if (this.toAvoid == null) {
             return;

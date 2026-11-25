@@ -1,0 +1,6 @@
+<NEWLINE>
+<NEWLINE>
+New Targets: Zombie, Skeleton, Zombie Villager, Zombie Horse, Zombified Piglin, Husk, Drowned, Rattlesnake, Cod, Salmon, Tropical Fish, Squid, Glow Squid, Pufferfish, Devil's Hole Pupfish, Flying Fish, Blobfish, Catfish, Cow, Pig, Horse, Mule, Sheep, Donkey, Sniffer, Llama, Trader Llama, Fox, Chicken, Goat, Mooshroom, Cat, Ocelot, Panda, Villager, Wandering Trader, Mudskipper, Raccoon, Gazelle, Shoebill, Crow, Bald Eagle, Tasmanian Devil, Maned Wolf, Toucan, Capuchin Monkey, Terrapin, Potoo, Skunk, Hoglin, Zoglin, Bison, Rhinoceros, Moose, Tusklin, Anteater, Gelada Monkey, Pillager, Vindicator, Evoker, Illusioner, Ravager, Witch, Rabbit, Jerboa, Frog, Rain Frog, Fly, Sugar Glider, Banana Slug, Cockroach, Silverfish, Bee.
+<NEWLINE>
+Cannibalism: badly wounded Anacondas and the young of other Anacondas.
+

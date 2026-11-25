@@ -7,6 +7,7 @@ import net.minecraft.world.entity.ai.navigation.PathNavigation;
 
 import javax.annotation.Nullable;
 import java.util.Objects;
+import java.util.EnumSet;
 import java.util.function.Predicate;
 
 public class AMIFollowNearestGoal<T extends LivingEntity> extends Goal {
@@ -30,6 +31,7 @@ public class AMIFollowNearestGoal<T extends LivingEntity> extends Goal {
         this.speedModifier = speedModifier;
         this.areaSize = areaSize;
         this.navigation = mob.getNavigation();
+        this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
     }
 
 
@@ -55,10 +57,17 @@ public class AMIFollowNearestGoal<T extends LivingEntity> extends Goal {
     @Nullable
     public LivingEntity getTarget() {
         var level = this.mob.level();
-        var targetList = level.getEntitiesOfClass(targetType, mob.getBoundingBox().inflate(areaSize), followPredicate);
-        if (targetList.isEmpty()) {
-            return null;
+        LivingEntity nearest = null;
+        double nearestDistance = Double.MAX_VALUE;
+        for (LivingEntity candidate : level.getEntitiesOfClass(targetType, mob.getBoundingBox().inflate(areaSize), followPredicate)) {
+            if (candidate == mob)
+                continue;
+            double distance = mob.distanceToSqr(candidate);
+            if (distance < nearestDistance) {
+                nearest = candidate;
+                nearestDistance = distance;
+            }
         }
-        return targetList.get(0);
+        return nearest;
     }
 }

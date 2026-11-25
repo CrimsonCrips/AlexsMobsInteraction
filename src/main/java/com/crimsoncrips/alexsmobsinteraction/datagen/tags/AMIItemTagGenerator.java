@@ -7,14 +7,11 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.data.ExistingFileHelper;
 
 import java.util.concurrent.CompletableFuture;
@@ -22,7 +19,6 @@ import java.util.concurrent.CompletableFuture;
 public class AMIItemTagGenerator extends ItemTagsProvider {
 	public static final TagKey<Item> LIGHT_FEAR = create("light_fear");
 	public static final TagKey<Item> EMU_TRIGGER = create("emu_trigger");
-	public static final TagKey<Item> HOT = create("hot");
 
     public AMIItemTagGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> future, CompletableFuture<TagLookup<Block>> provider, ExistingFileHelper helper) {
         super(output, future, provider, AlexsMobsInteraction.MODID, helper);
@@ -52,14 +48,6 @@ public class AMIItemTagGenerator extends ItemTagsProvider {
 				Items.SOUL_LANTERN,
 				Items.TORCH,
 				Items.SOUL_TORCH
-		);
-
-		tag(HOT).add(
-				Items.FIRE_CHARGE,
-				Items.LAVA_BUCKET,
-				Items.MAGMA_BLOCK,
-				AMItemRegistry.LAVA_BOTTLE.get(),
-				Items.MAGMA_CREAM
 		);
 
 	}

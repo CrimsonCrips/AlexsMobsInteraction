@@ -1,2 +1,7 @@
-// 1.20.1	2025-08-27T02:52:19.283067725	Registries
-e483fdd91353e6ff08f813ca70c226d26a4e01fe data/alexsmobsinteraction/damage_type/banana_slip.json
+// 1.20.1	2026-11-19T03:24:37.41891693	Registries
+12bfe92c6ed301c0c80223936042e2af30dd1f91 data/alexsmobsinteraction/alexsmobsinteraction/portal_texture/better_end.json
+95e24917a84eba5d7e81c0c18fcb092c8e4236d8 data/alexsmobsinteraction/alexsmobsinteraction/portal_texture/better_nether.json
+6ad896d0aff7fc52b00ae0b542f94be16057c93b data/alexsmobsinteraction/alexsmobsinteraction/portal_texture/end.json
+1f784ee431876e7eb7de9fb6ff1a723d01c17de7 data/alexsmobsinteraction/alexsmobsinteraction/portal_texture/nether.json
+bea6ecc32fc0f0e84911cd523729837237a0469c data/alexsmobsinteraction/alexsmobsinteraction/portal_texture/overworld.json
+9763bcd4011ae0ab160f9835feee5c2b6f197a41 data/alexsmobsinteraction/forge/biome_modifier/withered_skelewag_spawns.json

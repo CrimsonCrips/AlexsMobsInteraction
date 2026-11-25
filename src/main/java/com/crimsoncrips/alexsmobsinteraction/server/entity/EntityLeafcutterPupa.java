@@ -2,7 +2,7 @@ package com.crimsoncrips.alexsmobsinteraction.server.entity;
 
 import com.crimsoncrips.alexsmobsinteraction.AlexsMobsInteraction;
 import com.crimsoncrips.alexsmobsinteraction.misc.AMIUtils;
-import com.crimsoncrips.alexsmobsinteraction.misc.interfaces.AMIBasicInterfaces;
+import com.crimsoncrips.alexsmobsinteraction.server.AMIAttachments;
 import com.github.alexthe666.alexsmobs.block.AMBlockRegistry;
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.entity.AMEntityRegistry;
@@ -24,15 +24,15 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.network.NetworkHooks;
-import net.minecraftforge.network.PlayMessages;
+
 
 public class EntityLeafcutterPupa extends ThrowableItemProjectile {
 
-    public EntityLeafcutterPupa(EntityType p_i50154_1_, Level p_i50154_2_) {
+    public EntityLeafcutterPupa(EntityType<? extends EntityLeafcutterPupa> p_i50154_1_, Level p_i50154_2_) {
         super(p_i50154_1_, p_i50154_2_);
     }
 
@@ -42,15 +42,6 @@ public class EntityLeafcutterPupa extends ThrowableItemProjectile {
 
     public EntityLeafcutterPupa(Level worldIn, double x, double y, double z) {
         super(AMIEntityRegistry.LEAFCUTTER_PUPA.get(), x, y, z, worldIn);
-    }
-
-    public EntityLeafcutterPupa(PlayMessages.SpawnEntity spawnEntity, Level world) {
-        this(AMIEntityRegistry.LEAFCUTTER_PUPA.get(), world);
-    }
-
-    @Override
-    public Packet<ClientGamePacketListener> getAddEntityPacket() {
-        return (Packet<ClientGamePacketListener>) NetworkHooks.getEntitySpawningPacket(this);
     }
 
     @OnlyIn(Dist.CLIENT)
@@ -66,7 +57,7 @@ public class EntityLeafcutterPupa extends ThrowableItemProjectile {
     protected void onHit(HitResult result) {
         super.onHit(result);
         Level world = this.level();
-        BlockPos blockpos = new BlockPos((int) result.getLocation().x,(int)result.getLocation().y,(int)result.getLocation().z);
+        BlockPos blockpos = result instanceof BlockHitResult blockHit ? blockHit.getBlockPos() : BlockPos.containing(result.getLocation());
         BlockState blockstate = world.getBlockState(blockpos);
         if (blockstate.is(AMTagRegistry.LEAFCUTTER_PUPA_USABLE_ON) && world.getBlockState(blockpos.below()).is(AMTagRegistry.LEAFCUTTER_PUPA_USABLE_ON) && AlexsMobsInteraction.COMMON_CONFIG.THROWABLE_PUPI_ENABLED.get()) {
             world.playSound(this, blockpos, SoundEvents.AXE_STRIP, SoundSource.BLOCKS, 1.0F, 1.0F);
@@ -78,19 +69,23 @@ public class EntityLeafcutterPupa extends ThrowableItemProjectile {
                 if (tileentity instanceof TileEntityLeafcutterAnthill) {
                     TileEntityLeafcutterAnthill beehivetileentity = (TileEntityLeafcutterAnthill)tileentity;
                     int j = Math.min(3, AMConfig.leafcutterAntColonySize);
-                    int variant = world.random.nextBoolean() ? 1 : 2;
+                    int variant = AMIUtils.pickPupaVariant(this.getItem(), world.random);
                     for(int k = 0; k < j; ++k) {
                         EntityLeafcutterAnt antentity = new EntityLeafcutterAnt(AMEntityRegistry.LEAFCUTTER_ANT.get(), world);
                         if (AlexsMobsInteraction.COMMON_CONFIG.ANT_WAR_ENABLED.get()){
-                            ((AMIBasicInterfaces) antentity).setVariant(variant);
+                            AMIAttachments.setData(antentity, AMIAttachments.VARIANT, variant);
                         } else {
-                            ((AMIBasicInterfaces) antentity).setVariant(1);
+                            AMIAttachments.setData(antentity, AMIAttachments.VARIANT, 1);
                         }
                         antentity.setQueen(k == 0);
                         beehivetileentity.tryEnterHive(antentity, false, 100);
                     }
                 }
             }
+        }
+        if (!world.isClientSide) {
+            world.broadcastEntityEvent(this, (byte) 3);
+            this.discard();
         }
     }
 

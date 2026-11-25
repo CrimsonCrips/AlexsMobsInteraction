@@ -20,17 +20,10 @@ public class AMILootTables {
 	public static final ResourceLocation SCAVENGE_STRADDLEBOARD = register("entities/scavenge_straddleboard");
 	public static final ResourceLocation OBSIDIAN_EXTRACT = register("entities/obsidian_extract");
 
-	//Book Lootables
 	public static final ResourceLocation STABILIZER_ADDITION = register("glm/stabilizer_addition");
 	public static final ResourceLocation LIGHTWEIGHT_ADDITION = register("glm/lightweight_addition");
 	public static final ResourceLocation STRETCHY_ADDITION = register("glm/stretchy_addition");
 	public static final ResourceLocation ROLLING_ADDITION = register("glm/rolling_addition");
-
-	public final ResourceLocation lootTable;
-
-	private AMILootTables(String path) {
-		this.lootTable = AlexsMobsInteraction.prefix(String.format("chests/%s", path));
-	}
 
 	private static ResourceLocation register(String id) {
 		return register(AlexsMobsInteraction.prefix(id));

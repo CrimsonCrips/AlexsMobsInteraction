@@ -23,6 +23,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -32,27 +33,31 @@ import java.util.List;
 @Mixin(EntityGuster.class)
 public class AMIGuster extends Mob {
 
+    @Unique
+    private static final float BASE_LIFT = 0.1F;
+    @Unique
+    private static final float LIFT_REDUCTION_PER_ARMOR = 0.025F;
+    @Unique
+    private static final float MIN_LIFT_FRACTION = 0.25F;
+
     protected AMIGuster(EntityType<? extends Mob> p_21368_, Level p_21369_) {
         super(p_21368_, p_21369_);
     }
 
     @WrapOperation(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;setDeltaMovement(DDD)V"))
-    private void aiStep(Entity instance, double pX, double pY, double pZ, Operation<Void> original, @Local Entity lifted,@Local(ordinal = 1) float resist,@Local(ordinal = 2) double d0,@Local(ordinal = 3) double d1) {
-        if (lifted instanceof LivingEntity living && AlexsMobsInteraction.COMMON_CONFIG.GUSTING_ENABLED.get()){
-            if (!living.hasEffect(AMIEffects.GUSTING.get()) && living instanceof Player player) {
-                int armor = player.getArmorValue();
-                lifted(armor, player, d0, d1, resist);
-            } else {
-                AMIUtils.awardAdvancement(living,"sand_weaver","weave");
-            }
+    private void alexsMobsInteraction$aiStep(Entity instance, double pX, double pY, double pZ, Operation<Void> original, @Local Entity lifted,@Local(ordinal = 1) float resist,@Local(ordinal = 2) double d0,@Local(ordinal = 3) double d1) {
+        if (lifted instanceof LivingEntity living && AlexsMobsInteraction.COMMON_CONFIG.GUSTING_ENABLED.get() && living.hasEffect(AMIEffects.GUSTING.get())) {
+            AMIUtils.awardAdvancement(living,"sand_weaver","weave");
+        } else if (lifted instanceof Player player && AlexsMobsInteraction.COMMON_CONFIG.GUSTING_ENABLED.get()) {
+            boolean lightweight = AMIEnchantmentRegistry.getLevel(player.level(), player.getItemBySlot(EquipmentSlot.CHEST), AMIEnchantmentRegistry.LIGHTWEIGHT) > 0;
+            lifted(lightweight ? 0 : player.getArmorValue(), player, d0, d1, resist);
         } else {
             original.call(instance,pX,pY,pZ);
         }
     }
 
     public void lifted(int armor,Player lifted, double d0,double d1,float resist){
-        float multiplier = 0.1f - armor / 3.0f;
-        multiplier = Math.max(multiplier, 0.0f);
+        float multiplier = BASE_LIFT * Math.max(MIN_LIFT_FRACTION, 1.0F - armor * LIFT_REDUCTION_PER_ARMOR);
         lifted.setDeltaMovement(d0, multiplier * resist, d1);
         if (armor >= 20){
             AMIUtils.awardAdvancement(lifted,"weight_lifting","lift");

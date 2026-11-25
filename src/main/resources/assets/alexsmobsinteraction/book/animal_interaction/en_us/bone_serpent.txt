@@ -1,0 +1,8 @@
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+The body segments of a Bone Serpent now shield its head from harm.
+<NEWLINE>
+New Targets: Hoglin, Piglin, Piglin Brute, Dropbear, Warped Toad, Soul Vulture.
+

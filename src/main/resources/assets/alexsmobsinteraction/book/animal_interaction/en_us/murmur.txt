@@ -1,0 +1,9 @@
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+A Murmur can regrow its head, and its head's health is separate from its body.
+<NEWLINE>
+With the new Stretchy Accumulation enchantment, items and experience cling to the head of the Tendon Whip and are reeled back to you, and the whip lashes out at them when no mob is in reach. The Unsettling Kimono turns monster hunters against its wearer.
+

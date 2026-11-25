@@ -1,0 +1,7 @@
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+The darts of a Capuchin Monkey can be coated in potions, inflicting their effects on whatever they hit.
+<NEWLINE>
+New Targets: Fly, Sugar Glider, Banana Slug, Rain Frog, Cockroach, Frog, Silverfish, Bee.
+

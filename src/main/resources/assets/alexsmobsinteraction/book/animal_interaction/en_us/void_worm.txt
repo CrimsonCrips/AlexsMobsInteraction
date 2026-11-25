@@ -1,0 +1,9 @@
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+The Void Worm has been reworked into a far longer and tougher boss. It charges through portals, opens portal geysers, encircles its prey with crystals and, below half health, splits apart into a barrage of homing missiles before rejoining.
+<NEWLINE>
+Its crystals can be shot down with projectiles, and when it falls it shatters from tail to head.
+<NEWLINE>
+Holding a lodestone compass off-hand lets the Dimensional Carver open a portal to that lodestone.
+

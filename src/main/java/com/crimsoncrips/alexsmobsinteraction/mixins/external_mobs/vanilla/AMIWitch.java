@@ -20,7 +20,7 @@ public abstract class AMIWitch extends Mob {
     }
 
     @ModifyVariable(method = "aiStep", at = @At(value = "STORE"), ordinal = 0)
-    private Potion modifyPotion(Potion original) {
+    private Potion alexsMobsInteraction$aiStep(Potion original) {
         if (this.hasEffect(MobEffects.POISON) && !this.hasEffect(AMEffectRegistry.POISON_RESISTANCE.get()) && AlexsMobsInteraction.COMMON_CONFIG.WITCH_ADDITIONS_ENABLED.get())
             return AMEffectRegistry.POISON_RESISTANCE_POTION.get();
         return original;

@@ -1,0 +1,11 @@
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+Straddlers have limited ammo and must reload once it runs out.
+<NEWLINE>
+A Straddleboard lost to the void gives half of its materials back to its last rider.
+<NEWLINE>
+New Targets: Bone Serpent, Crimson Mosquito, Warped Mosco.
+

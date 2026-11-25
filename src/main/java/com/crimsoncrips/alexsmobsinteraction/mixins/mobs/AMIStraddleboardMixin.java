@@ -4,17 +4,12 @@ import com.crimsoncrips.alexsmobsinteraction.AlexsMobsInteraction;
 import com.crimsoncrips.alexsmobsinteraction.datagen.loottables.AMILootTables;
 import com.crimsoncrips.alexsmobsinteraction.misc.AMIUtils;
 import com.github.alexthe666.alexsmobs.entity.EntityStraddleboard;
-import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-import java.util.Iterator;
+import org.spongepowered.asm.mixin.Shadow;
 
 
 @Mixin(EntityStraddleboard.class)
@@ -25,13 +20,14 @@ public abstract class AMIStraddleboardMixin extends Entity {
         super(pEntityType, pLevel);
     }
 
-    @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lcom/github/alexthe666/alexsmobs/entity/EntityStraddleboard;discard()V"))
-    private void alexsMobsInteraction$tick(CallbackInfo ci, @Local boolean drop) {
-       if (AlexsMobsInteraction.COMMON_CONFIG.STRADDLE_SCAVENGE_ENABLED.get() && !drop && this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().expandTowards(0.25, -2, 0.25)).iterator().hasNext()){
-           Iterator<LivingEntity> var4 = this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().expandTowards(0.25, -2, 0.25)).iterator();
+    @Shadow
+    private Player returnToPlayer;
 
-           AMIUtils.spawnLoot(AMILootTables.OBSIDIAN_EXTRACT,var4.next(),var4.next(),0);
-       }
+    @Override
+    protected void onBelowWorld() {
+        if (!this.level().isClientSide && AlexsMobsInteraction.COMMON_CONFIG.STRADDLE_SCAVENGE_ENABLED.get() && returnToPlayer != null && returnToPlayer.isAlive() && returnToPlayer.level() == this.level()) {
+            AMIUtils.giveLoot(AMILootTables.SCAVENGE_STRADDLEBOARD, returnToPlayer);
+        }
+        super.onBelowWorld();
     }
-
 }

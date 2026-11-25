@@ -7,6 +7,7 @@ public class AMIAddTargetsConfig {
     public final ForgeConfigSpec.BooleanValue CANNIBALISM_ENABLED;
 
     public final ForgeConfigSpec.BooleanValue SPIDER_ENABLED;
+    public final ForgeConfigSpec.BooleanValue ALLIGATOR_SNAPPING_TURTLE_ENABLED;
     public final ForgeConfigSpec.BooleanValue ANACONDA_ENABLED;
     public final ForgeConfigSpec.BooleanValue BONE_SERPENT_ENABLED;
     public final ForgeConfigSpec.BooleanValue CACHALOT_ENABLED;
@@ -27,8 +28,10 @@ public class AMIAddTargetsConfig {
     public final ForgeConfigSpec.BooleanValue RATTLESNAKE_ENABLED;
     public final ForgeConfigSpec.BooleanValue ROADRUNNER_ENABLED;
     public final ForgeConfigSpec.BooleanValue SHOEBILL_ENABLED;
+    public final ForgeConfigSpec.BooleanValue SOUL_VULTURE_ENABLED;
     public final ForgeConfigSpec.BooleanValue STRADDLER_ENABLED;
     public final ForgeConfigSpec.BooleanValue TASMANIAN_DEVIL_ENABLED;
+    public final ForgeConfigSpec.BooleanValue TIGER_ENABLED;
     public final ForgeConfigSpec.BooleanValue CAPUCHIN_ENABLED;
 
     public AMIAddTargetsConfig(final ForgeConfigSpec.Builder builder) {
@@ -40,6 +43,7 @@ public class AMIAddTargetsConfig {
         builder.pop();
 
         builder.push("Alexs Mobs");
+        this.ALLIGATOR_SNAPPING_TURTLE_ENABLED = buildMob(builder, "ALLIGATOR_SNAPPING_TURTLE_ENABLED");
         this.ANACONDA_ENABLED = buildMob(builder, "ANACONDA_ENABLED");
         this.BONE_SERPENT_ENABLED = buildMob(builder, "BONE_SERPENT_ENABLED");
         this.CACHALOT_ENABLED = buildMob(builder, "CACHALOT_ENABLED");
@@ -60,19 +64,21 @@ public class AMIAddTargetsConfig {
         this.RATTLESNAKE_ENABLED = buildMob(builder, "RATTLESNAKE_ENABLED");
         this.ROADRUNNER_ENABLED = buildMob(builder, "ROADRUNNER_ENABLED");
         this.SHOEBILL_ENABLED = buildMob(builder, "SHOEBILL_ENABLED");
+        this.SOUL_VULTURE_ENABLED = buildMob(builder, "SOUL_VULTURE_ENABLED");
         this.STRADDLER_ENABLED = buildMob(builder, "STRADDLER_ENABLED");
         this.TASMANIAN_DEVIL_ENABLED = buildMob(builder, "TASMANIAN_DEVIL_ENABLED");
+        this.TIGER_ENABLED = buildMob(builder, "TIGER_ENABLED");
         this.CAPUCHIN_ENABLED = buildMob(builder, "CAPUCHIN_ENABLED");
         builder.pop();
 
     }
 
     private static ForgeConfigSpec.BooleanValue buildBoolean(ForgeConfigSpec.Builder builder, String name, boolean defaultValue,String comment){
-        return builder.translation(name).define(name, defaultValue);
+        return builder.translation(name).worldRestart().define(name, defaultValue);
     }
 
     private static ForgeConfigSpec.BooleanValue buildMob(ForgeConfigSpec.Builder builder, String name){
-        return builder.translation(name).define(name, true);
+        return builder.translation(name).worldRestart().define(name, true);
     }
 
 }

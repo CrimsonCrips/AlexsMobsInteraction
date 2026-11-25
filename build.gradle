@@ -97,9 +97,6 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
 
-    maven { url = "https://maven.createmod.net" } // Create, Ponder, Flywheel
-    maven { url = "https://maven.ithundxr.dev/mirror" } // Registrate
-    maven { url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/" } // ForgeConfigAPIPort
 
     maven { url 'https://jitpack.io' }
     maven { url 'https://maven.blamejared.com' }
@@ -139,11 +136,6 @@ dependencies {
 
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
-    //Thank you reimnop :prayge:
-    implementation fg.deobf('com.github.Reimnop:PGen:1.1.0-1.20.1')
-    compileOnly fg.deobf("vazkii.patchouli:Patchouli:1.20.1-84.1-FORGE:api")
-    implementation fg.deobf("vazkii.patchouli:Patchouli:1.20.1-84.1-FORGE")
-
     implementation fg.deobf("maven.modrinth:alexs-mobs:1.22.9")
     implementation fg.deobf("maven.modrinth:citadel:2.6.0")
     implementation fg.deobf("maven.modrinth:alexs-caves:2.0.2")
@@ -178,11 +170,6 @@ dependencies {
         jarJar.ranged(it, "[0.5.4,)")
     }
 
-    implementation(fg.deobf("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false })
-    implementation(fg.deobf("net.createmod.ponder:Ponder-Forge-${minecraft_version}:${ponder_version}"))
-    compileOnly(fg.deobf("dev.engine-room.flywheel:flywheel-forge-api-${minecraft_version}:${flywheel_version}"))
-    runtimeOnly(fg.deobf("dev.engine-room.flywheel:flywheel-forge-${minecraft_version}:${flywheel_version}"))
-    implementation(fg.deobf("com.tterrag.registrate:Registrate:${registrate_version}"))
 
 
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'

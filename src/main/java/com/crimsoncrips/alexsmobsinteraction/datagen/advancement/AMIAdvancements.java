@@ -2,8 +2,6 @@ package com.crimsoncrips.alexsmobsinteraction.datagen.advancement;
 
 import com.crimsoncrips.alexsmobsinteraction.AlexsMobsInteraction;
 import com.crimsoncrips.alexsmobsinteraction.server.item.AMIItemRegistry;
-import com.github.alexmodguy.alexscaves.server.block.ACBlockRegistry;
-import com.github.alexmodguy.alexscaves.server.item.ACItemRegistry;
 import com.github.alexthe666.alexsmobs.block.AMBlockRegistry;
 import com.github.alexthe666.alexsmobs.item.AMItemRegistry;
 import com.github.alexthe666.citadel.Citadel;
@@ -25,9 +23,6 @@ import net.minecraftforge.common.data.ForgeAdvancementProvider;
 import java.util.function.Consumer;
 
 public class AMIAdvancements implements ForgeAdvancementProvider.AdvancementGenerator {
-	/**
-	 * test
-	 */
 	@Override
 	public void generate(HolderLookup.Provider registries, Consumer<Advancement> consumer, ExistingFileHelper helper) {
 		Advancement root = Advancement.Builder.advancement().display(
@@ -462,16 +457,8 @@ public class AMIAdvancements implements ForgeAdvancementProvider.AdvancementGene
 
 	public ItemStack createCitadelIcon(String value){
 		ItemStack itemStack = new ItemStack(Citadel.ICON_ITEM.get());
-		itemStack.getOrCreateTag().putString("IconLocation",value);
+		itemStack.getOrCreateTag().putString("IconLocation", value);
 	    return itemStack;
-	}
-
-	private PlayerTrigger.TriggerInstance advancementTrigger(Advancement advancement) {
-		return this.advancementTrigger(advancement.getId().getPath());
-	}
-
-	private PlayerTrigger.TriggerInstance advancementTrigger(String name) {
-		return new PlayerTrigger.TriggerInstance(CriteriaTriggers.TICK.getId(), ContextAwarePredicate.create(LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, EntityPredicate.Builder.entity().subPredicate(PlayerPredicate.Builder.player().checkAdvancementDone(AlexsMobsInteraction.prefix(name), true).build())).build()));
 	}
 
 }

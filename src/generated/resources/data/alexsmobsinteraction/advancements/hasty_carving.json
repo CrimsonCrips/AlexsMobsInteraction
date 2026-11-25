@@ -1,5 +1,5 @@
 {
-  "parent": "alexsmobsinteraction:root",
+  "parent": "alexsmobsinteraction:dimensional_lodestone",
   "criteria": {
     "haste": {
       "trigger": "minecraft:impossible"

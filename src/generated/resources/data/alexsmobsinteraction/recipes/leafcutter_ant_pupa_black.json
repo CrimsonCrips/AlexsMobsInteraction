@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "alexsmobs:leafcutter_ant_pupa"
+    },
+    {
+      "item": "minecraft:coal"
+    }
+  ],
+  "result": {
+    "item": "alexsmobs:leafcutter_ant_pupa",
+    "nbt": "{AMIAntVariant:2}"
+  }
+}

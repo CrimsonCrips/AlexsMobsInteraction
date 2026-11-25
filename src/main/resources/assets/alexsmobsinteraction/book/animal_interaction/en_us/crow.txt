@@ -1,0 +1,5 @@
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+New Targets: Fly, Jerboa, Mudskipper, Sugar Glider, Banana Slug, Rain Frog, Cockroach, Rattlesnake, Triops, Silverfish, Rabbit, Chicken, Frog, Bee, Crow. (only Crows below a tenth of their health)
+

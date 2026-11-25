@@ -1,0 +1,11 @@
+{
+  "parent": "root.json",
+  "text": "general.txt",
+  "title": "misc.alexsmobsinteraction.general_features",
+  "linked_page_buttons": [],
+  "images": [],
+  "item_renders": [],
+  "recipes": [],
+  "tabula_renders": [],
+  "entity_renders": []
+}

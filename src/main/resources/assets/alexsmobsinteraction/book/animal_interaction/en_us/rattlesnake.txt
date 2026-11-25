@@ -1,0 +1,5 @@
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+New Targets: Rabbit, Chicken, Jerboa, Frog, Rain Frog, Fly, Sugar Glider, Banana Slug, Cockroach, Silverfish, Bee, Rattlesnake. (only Rattlesnakes below sixty percent health, or babies)
+

@@ -1,7 +1,8 @@
 package com.crimsoncrips.alexsmobsinteraction.mixins.misc;
 
+import com.crimsoncrips.alexsmobsinteraction.misc.AMIUtils;
+import com.crimsoncrips.alexsmobsinteraction.server.AMIAttachments;
 import com.crimsoncrips.alexsmobsinteraction.AlexsMobsInteraction;
-import com.crimsoncrips.alexsmobsinteraction.misc.interfaces.FarseerFx;
 import com.crimsoncrips.alexsmobsinteraction.server.effect.AMIEffects;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
@@ -43,7 +44,7 @@ public abstract class AMIEffectRenderingInventoryScreenMixin {
     @ModifyArg(method = "renderEffects", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;renderTooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;Ljava/util/Optional;II)V"),index = 1)
     private List<Component> alexsMobsInteraction$renderEffects(List<Component> pTooltipLines){
         if (alterGui()) {
-            MobEffectInstance mobEffectInstance = new MobEffectInstance(AMIEffects.FARSEER_ICON.get(), 300, 0);
+            MobEffectInstance mobEffectInstance = new MobEffectInstance(AMIEffects.FARSEER_ICON.get(), AMIUtils.seconds(15), 0);
             List<Component> list = List.of(this.getEffectName(mobEffectInstance), MobEffectUtil.formatDuration(mobEffectInstance, 1.0F));
 
             return list;
@@ -54,7 +55,7 @@ public abstract class AMIEffectRenderingInventoryScreenMixin {
 
     public boolean alterGui(){
         if (Minecraft.getInstance().player != null) {
-            return (((FarseerFx) Minecraft.getInstance().player).getAlterTime() != 0) && AlexsMobsInteraction.CLIENT_CONFIG.FARSEER_EFFECTS_ENABLED.get();
+            return (AMIAttachments.getData(Minecraft.getInstance().player, AMIAttachments.ALTER_TIME) != 0) && !AlexsMobsInteraction.CLIENT_CONFIG.PHOTOSENSITIVITY_ENABLED.get();
         }
         return false;
     }

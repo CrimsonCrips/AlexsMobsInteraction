@@ -1,0 +1,7 @@
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+Cave Centipedes fear light and anyone holding a light source, only striking back if attacked.
+<NEWLINE>
+New Targets: Spider, Cave Spider, Bat, Villager, Wandering Trader, Fly, Sugar Glider, Banana Slug, Rain Frog, Cockroach, Frog, Silverfish, Bee.
+

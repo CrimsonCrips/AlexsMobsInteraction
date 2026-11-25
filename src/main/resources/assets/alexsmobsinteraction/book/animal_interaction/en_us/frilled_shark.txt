@@ -1,0 +1,8 @@
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+Frilled Sharks hunt players who are bleeding or low on health, charging at them when close.
+<NEWLINE>
+New Targets: Cod, Salmon, Tropical Fish, Squid, Glow Squid, Pufferfish, Devil's Hole Pupfish, Flying Fish, Blobfish, Catfish.
+

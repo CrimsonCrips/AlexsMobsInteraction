@@ -1,0 +1,8 @@
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+Crimson Mosquitoes can spawn already filled with blood, and bring new interactions with blood (and Biomes O' Plenty blood).
+<NEWLINE>
+A weakened Crimson Mosquito fed a Warped Muscle will become sick and transform.
+

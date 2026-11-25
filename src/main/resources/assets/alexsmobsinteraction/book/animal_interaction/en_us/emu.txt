@@ -1,0 +1,8 @@
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+Emus attack anything they see holding a ranged weapon.
+<NEWLINE>
+New Targets: Fly, Sugar Glider, Banana Slug, Rain Frog, Cockroach, Frog, Silverfish, Bee.
+

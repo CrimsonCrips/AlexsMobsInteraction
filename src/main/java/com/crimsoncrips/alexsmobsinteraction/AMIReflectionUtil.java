@@ -6,15 +6,12 @@ import java.lang.reflect.Field;
 public class AMIReflectionUtil {
     public static Object createInstance(String className, Class<?>[] argTypes, Object[] args) {
         try {
-            // Get the class object for the specified class name
             Class<?> clazz = Class.forName(className);
 
             Constructor<?> constructor = clazz.getDeclaredConstructor(argTypes);
 
-            // Make the constructor accessible
             constructor.setAccessible(true);
 
-            // Create an instance of the class using the constructor
             return constructor.newInstance(args);
         } catch (Exception e) {
             return null;

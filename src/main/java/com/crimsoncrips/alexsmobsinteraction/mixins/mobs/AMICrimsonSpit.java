@@ -1,5 +1,6 @@
 package com.crimsoncrips.alexsmobsinteraction.mixins.mobs;
 
+import com.crimsoncrips.alexsmobsinteraction.misc.AMIUtils;
 import com.crimsoncrips.alexsmobsinteraction.AlexsMobsInteraction;
 import com.crimsoncrips.alexsmobsinteraction.server.effect.AMIEffects;
 import com.github.alexthe666.alexsmobs.entity.EntityCrimsonMosquito;
@@ -22,13 +23,16 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 
 @Mixin(EntityMosquitoSpit.class)
 public abstract class AMICrimsonSpit extends Entity {
 
-    float damageAmount = 0F;
+    @Unique
+    private static final float REDUCED_DAMAGE = 2.0F;
+
 
 
     public AMICrimsonSpit(EntityType<?> pEntityType, Level pLevel) {
@@ -37,26 +41,17 @@ public abstract class AMICrimsonSpit extends Entity {
 
 
     @Inject(method = "onEntityHit", at = @At("HEAD"),remap = false)
-    protected void alexsMobsInteraction$onEntityHit(EntityHitResult p_213868_1_, CallbackInfo ci) {
-        EntityMosquitoSpit spit = (EntityMosquitoSpit) (Object) this;
-        Entity spitOwner = spit.getOwner();
-
-
-        if (AlexsMobsInteraction.COMMON_CONFIG.HEMOGENICISM_ENABLED.get()){
-            if (p_213868_1_.getEntity() instanceof LivingEntity livingHitEntity){
-                if (!(livingHitEntity instanceof EntityCrimsonMosquito || livingHitEntity instanceof EntityWarpedMosco)){
-                    livingHitEntity.addEffect(new MobEffectInstance(AMIEffects.BLOODED.get(), 240, 0));
-                }
-
-                if (spitOwner instanceof EntityCrimsonMosquito || spitOwner instanceof EntityWarpedMosco) {
-                    damageAmount = 4.0F;
-                } else {
-                    damageAmount = 2.0F;
-                }
-
-            }
-        } else damageAmount = 4.0F;
-
+    protected void alexsMobsInteraction$onEntityHit(EntityHitResult hitResult, CallbackInfo ci) {
+        if (AlexsMobsInteraction.COMMON_CONFIG.HEMOGENICISM_ENABLED.get() && hitResult.getEntity() instanceof LivingEntity livingHitEntity && !(livingHitEntity instanceof EntityCrimsonMosquito || livingHitEntity instanceof EntityWarpedMosco)) {
+            livingHitEntity.addEffect(new MobEffectInstance(AMIEffects.BLOODED.get(), AMIUtils.seconds(12), 0));
+        }
     }
 
+    @ModifyArg(method = "onEntityHit", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z", remap = true), index = 1, remap = false)
+    private float alexsMobsInteraction$onEntityHit1(float damage) {
+        Entity owner = ((EntityMosquitoSpit) (Object) this).getOwner();
+        if (AlexsMobsInteraction.COMMON_CONFIG.HEMOGENICISM_ENABLED.get() && !(owner instanceof EntityCrimsonMosquito || owner instanceof EntityWarpedMosco))
+            return REDUCED_DAMAGE;
+        return damage;
+    }
 }

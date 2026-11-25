@@ -1,0 +1,7 @@
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+Carrying a heavy player wears a Cosmaw out. While weakened it cannot carry its owner at all, and glows red as a warning.
+

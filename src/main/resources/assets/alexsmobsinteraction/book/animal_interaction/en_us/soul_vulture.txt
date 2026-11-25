@@ -1,0 +1,8 @@
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+Every attack from a Soul Vulture raises its soul level, no matter what it hits.
+<NEWLINE>
+New Targets: Hoglin, Drop Bear, Bone Serpent (when out of lava).
+

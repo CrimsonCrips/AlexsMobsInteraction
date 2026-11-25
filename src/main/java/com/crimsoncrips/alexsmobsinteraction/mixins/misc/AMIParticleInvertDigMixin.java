@@ -1,6 +1,7 @@
 package com.crimsoncrips.alexsmobsinteraction.mixins.misc;
 
 import com.crimsoncrips.alexsmobsinteraction.AlexsMobsInteraction;
+import com.crimsoncrips.alexsmobsinteraction.misc.AMIUtils;
 import com.github.alexthe666.alexsmobs.client.particle.ParticleInvertDig;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -29,15 +30,11 @@ public abstract class AMIParticleInvertDigMixin extends SimpleAnimatedParticle {
 
 
     @WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;clamp(III)I"))
-    private int bypassExpensiveCalculationIfNecessary(int pValue, int pMin, int pMax, Operation<Integer> original) {
-        if (AlexsMobsInteraction.COMMON_CONFIG.HASTY_CARVING_ENABLED.get() && creator instanceof Player player){
-            MobEffectInstance haste = player.getEffect(MobEffects.DIG_SPEED);
-            return original.call(pValue,pMin,pMax) * (haste != null ? (haste.getAmplifier() == 0 ? 2 : 4) : 1);
+    private int alexsMobsInteraction$tick(int value, int min, int max, Operation<Integer> original) {
+        if (creator instanceof Player player) {
+            int speed = AMIUtils.carvingSpeed(player);
+            return original.call(max - (max - value) * speed, min, max);
         }
-        return original.call(pValue,pMin,pMax);
+        return original.call(value, min, max);
     }
-
-
-
-
 }

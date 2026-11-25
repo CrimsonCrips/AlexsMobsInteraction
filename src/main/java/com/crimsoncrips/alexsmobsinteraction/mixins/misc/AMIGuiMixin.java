@@ -1,7 +1,7 @@
 package com.crimsoncrips.alexsmobsinteraction.mixins.misc;
 
+import com.crimsoncrips.alexsmobsinteraction.server.AMIAttachments;
 import com.crimsoncrips.alexsmobsinteraction.AlexsMobsInteraction;
-import com.crimsoncrips.alexsmobsinteraction.misc.interfaces.FarseerFx;
 import com.crimsoncrips.alexsmobsinteraction.server.effect.AMIEffects;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.Minecraft;
@@ -32,8 +32,6 @@ public abstract class AMIGuiMixin {
 
     @Shadow @Final protected Minecraft minecraft;
 
-    @Shadow protected int screenWidth;
-
     @Shadow protected ItemStack lastToolHighlight;
 
     @Shadow public abstract Font getFont();
@@ -42,7 +40,7 @@ public abstract class AMIGuiMixin {
 
 
     @Inject(method = "renderHotbar", at = @At(value = "HEAD"))
-    private void alexsMobsInteraction$renderHotbar(float pPartialTick, GuiGraphics pGuiGraphics, CallbackInfo ci){
+    private void alexsMobsInteraction$renderHotbar(float partialTick, GuiGraphics pGuiGraphics, CallbackInfo ci){
         if(alterGui(false)){
             double movement = 30 * Math.sin(minecraft.player.tickCount * 0.2) *  STALK_PROGRESS;
             pGuiGraphics.pose().pushPose();
@@ -51,7 +49,7 @@ public abstract class AMIGuiMixin {
     }
 
     @Inject(method = "renderHotbar", at = @At(value = "TAIL"))
-    private void alexsMobsInteraction$renderHotbar1(float pPartialTick, GuiGraphics pGuiGraphics, CallbackInfo ci){
+    private void alexsMobsInteraction$renderHotbar1(float partialTick, GuiGraphics pGuiGraphics, CallbackInfo ci){
         if(alterGui(false)){
             pGuiGraphics.pose().popPose();
         }
@@ -62,8 +60,7 @@ public abstract class AMIGuiMixin {
     @Inject(method = "renderSelectedItemName(Lnet/minecraft/client/gui/GuiGraphics;I)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;drawString(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;III)I"))
     private void alexsMobsInteraction$renderslectedItemName0(GuiGraphics pGuiGraphics, int yShift, CallbackInfo ci, @Local(ordinal = 1) int i, @Local(ordinal = 2) int j, @Local(ordinal = 3) int k, @Local(ordinal = 4) int l){
         if(alterGui(false)){
-            RandomSource randomSource = minecraft.player.getRandom();
-            double movement = (Math.sin(randomSource.nextInt(0, 4) * Math.sin((double) (minecraft.level.getGameTime()) / 5) * 1000))  * STALK_PROGRESS;
+            double movement = (Math.sin(this.random.nextInt(0, 4) * Math.sin((double) (minecraft.level.getGameTime()) / 5) * 1000))  * STALK_PROGRESS;
             pGuiGraphics.pose().pushPose();
             pGuiGraphics.pose().translate(movement, movement, movement);
         }
@@ -89,7 +86,7 @@ public abstract class AMIGuiMixin {
 
 
     @ModifyVariable(method = "renderExperienceBar", at = @At(value = "STORE"))
-    private String modifyPotion(String original) {
+    private String alexsMobsInteraction$renderExperienceBar(String original) {
         if (alterGui(true)) {
             return "NuLL";
         }
@@ -103,7 +100,7 @@ public abstract class AMIGuiMixin {
             //Thanks Drullkus for the help and TerriblyBadCoder for the inspiration
 
             float time = minecraft.player.tickCount;
-            RandomSource randomSource = minecraft.level.getRandom();
+            RandomSource randomSource = this.random;
             l = l / (randomSource.nextBoolean() ? 4 : 5);
 
             pGuiGraphics.pose().pushPose();
@@ -119,13 +116,13 @@ public abstract class AMIGuiMixin {
                 pGuiGraphics.pose().translate(randomSource.nextInt(-10, 11), randomSource.nextInt(-10, 11), randomSource.nextInt(-10, 11));
 
                 Component component = Component.nullToEmpty("§k-- --");
-                int jC = (this.screenWidth - this.getFont().width(component)) / 2;
+                int jC = (pGuiGraphics.guiWidth() - this.getFont().width(component)) / 2;
 
 
                 if (font == null) {
                     pGuiGraphics.drawString(this.getFont(), component, jC, k, 16777215 + (l << 24));
                 } else {
-                    jC = (this.screenWidth - font.width(component)) / 2;
+                    jC = (pGuiGraphics.guiWidth() - font.width(component)) / 2;
                     pGuiGraphics.drawString(font, component, jC, k, 16777215 + (l << 24));
                 }
             }
@@ -146,7 +143,7 @@ public abstract class AMIGuiMixin {
     @ModifyArg(method = "renderSelectedItemName(Lnet/minecraft/client/gui/GuiGraphics;I)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;drawString(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;III)I"),index = 2)
     private int alexsMobsInteraction$renderSelectedItemName(int pX){
         if (alterGui(true)) {
-            return (this.screenWidth - this.getFont().width(Component.nullToEmpty("Interloper"))) / 2;
+            return (this.minecraft.getWindow().getGuiScaledWidth() - this.getFont().width(Component.nullToEmpty("Interloper"))) / 2;
         }
         return pX;
     }
@@ -169,7 +166,9 @@ public abstract class AMIGuiMixin {
 
 
     public boolean alterGui(boolean requireAlter){
-        return AlexsMobsInteraction.CLIENT_CONFIG.FARSEER_EFFECTS_ENABLED.get() && (((FarseerFx)minecraft.player).getAlterTime() != 0 || !requireAlter);
+        if (AlexsMobsInteraction.CLIENT_CONFIG.PHOTOSENSITIVITY_ENABLED.get() || minecraft.player == null)
+            return false;
+        return requireAlter ? AMIAttachments.getData(minecraft.player, AMIAttachments.ALTER_TIME) > 0 : STALK_PROGRESS > 0.0F;
     }
 
     public double randomShake(){

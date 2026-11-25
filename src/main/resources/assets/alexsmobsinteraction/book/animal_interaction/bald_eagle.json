@@ -1,0 +1,23 @@
+{
+  "parent": "root.json",
+  "text": "bald_eagle.txt",
+  "title": "entity.alexsmobs.bald_eagle",
+  "linked_page_buttons": [],
+  "images": [],
+  "item_renders": [],
+  "recipes": [],
+  "tabula_renders": [],
+  "entity_renders": [
+    {
+      "entity": "alexsmobs:bald_eagle",
+      "x": 98,
+      "y": 86,
+      "page": 0,
+      "scale": 1.9,
+      "rot_x": 30,
+      "rot_y": 225,
+      "rot_z": 0,
+      "follow_cursor": false
+    }
+  ]
+}

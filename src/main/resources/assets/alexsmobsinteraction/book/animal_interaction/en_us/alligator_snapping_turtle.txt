@@ -1,0 +1,10 @@
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+Alligator Snapping Turtles now lie dormant, snoring away until it rains or something disturbs them.
+<NEWLINE>
+Over time they gather moss on their shells when it rains or while sitting in water, and a watered turtle can have its moss grown with bonemeal.
+<NEWLINE>
+New Targets (while in water): Cow, Pig, Horse, Mule, Sheep, Donkey, Sniffer, Llama, Trader Llama, Fox, Chicken, Goat, Mooshroom, Cat, Ocelot, Panda, Villager, Wandering Trader, Mudskipper, Raccoon, Gazelle, Shoebill, Crow, Bald Eagle, Tasmanian Devil, Maned Wolf, Toucan, Capuchin Monkey, Terrapin, Potoo, Skunk.
+

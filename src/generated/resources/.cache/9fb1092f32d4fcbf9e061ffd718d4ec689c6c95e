@@ -1,3 +1,7 @@
-// 1.20.1	2025-12-21T05:45:05.391317109	Recipes
+// 1.20.1	2026-11-19T03:24:37.419035553	Recipes
 9680250865d720c30fc9323f3b73f76a94c9d91f data/alexsmobsinteraction/advancements/recipes/misc/asmon_crown.json
+d65d5011ca7eebcfa60114060c059ff1ade1454e data/alexsmobsinteraction/advancements/recipes/misc/leafcutter_ant_pupa_black.json
+2246fc9723a5303e2c6de36e39cd36409d9fd3f0 data/alexsmobsinteraction/advancements/recipes/misc/leafcutter_ant_pupa_red.json
 4edec29cf2cecfb12867d9e056d9a8b175cc2c10 data/alexsmobsinteraction/recipes/asmon_crown.json
+aa057d14e67ff4e31cdeac38ab75eca317ff2128 data/alexsmobsinteraction/recipes/leafcutter_ant_pupa_black.json
+3ef3162539a102cbebc09e6b151df8364227dc37 data/alexsmobsinteraction/recipes/leafcutter_ant_pupa_red.json

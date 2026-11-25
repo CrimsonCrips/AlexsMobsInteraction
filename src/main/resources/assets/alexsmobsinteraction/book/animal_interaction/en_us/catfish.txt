@@ -1,0 +1,8 @@
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+<NEWLINE>
+Catfish have a chance to poison whatever attacks them.
+<NEWLINE>
+New Targets: Catfish. (smaller Catfish will be eaten by larger ones)
+

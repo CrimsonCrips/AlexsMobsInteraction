@@ -2,15 +2,18 @@ package com.crimsoncrips.alexsmobsinteraction.datagen.loottables;
 
 import com.crimsoncrips.alexsmobsinteraction.AlexsMobsInteraction;
 import com.crimsoncrips.alexsmobsinteraction.datagen.loottables.modifiers.AddEnchantmentModifier;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraftforge.common.data.GlobalLootModifierProvider;
 import net.minecraftforge.common.loot.LootTableIdCondition;
 
+import java.util.concurrent.CompletableFuture;
+
 
 public class AMIGlobalLootModifierGenerator extends GlobalLootModifierProvider {
-    public AMIGlobalLootModifierGenerator(PackOutput output) {
+    public AMIGlobalLootModifierGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, AlexsMobsInteraction.MODID);
     }
 

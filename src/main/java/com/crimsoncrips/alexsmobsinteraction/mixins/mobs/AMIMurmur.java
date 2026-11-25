@@ -3,8 +3,8 @@ package com.crimsoncrips.alexsmobsinteraction.mixins.mobs;
 import com.crimsoncrips.alexsmobsinteraction.AlexsMobsInteraction;
 import com.crimsoncrips.alexsmobsinteraction.misc.AMIUtils;
 import com.github.alexthe666.alexsmobs.entity.*;
-import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import com.llamalad7.mixinextras.sugar.Local;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
@@ -26,19 +26,8 @@ public abstract class AMIMurmur extends Mob {
 
 
 
-    @ModifyReturnValue(method = "hurt", at = @At("RETURN"))
-    private boolean alexsMobsInteraction$hurt(boolean original,@Local DamageSource source, @Local float damage) {
-        if (AlexsMobsInteraction.COMMON_CONFIG.MURMUR_REGROW_ENABLED.get()) {
-            return super.hurt(source,damage);
-        }
-        return original;
-    }
-
-    @Override
-    public void die(DamageSource pDamageSource) {
-        if (AlexsMobsInteraction.COMMON_CONFIG.MURMUR_REGROW_ENABLED.get()){
-            AMIUtils.awardAdvancement(pDamageSource.getEntity(),"reheaded","reheaded");
-        }
-        super.die(pDamageSource);
+    @WrapOperation(method = "hurt", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z"))
+    private boolean alexsMobsInteraction$hurt(Entity body, DamageSource source, float amount, Operation<Boolean> original) {
+        return !AlexsMobsInteraction.COMMON_CONFIG.MURMUR_REGROW_ENABLED.get() && original.call(body, source, amount);
     }
 }

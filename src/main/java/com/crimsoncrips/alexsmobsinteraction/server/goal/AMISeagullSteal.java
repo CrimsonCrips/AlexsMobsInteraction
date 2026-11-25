@@ -5,6 +5,7 @@
 
 package com.crimsoncrips.alexsmobsinteraction.server.goal;
 
+import com.crimsoncrips.alexsmobsinteraction.misc.AMIUtils;
 import com.crimsoncrips.alexsmobsinteraction.AlexsMobsInteraction;
 import com.github.alexthe666.alexsmobs.config.AMConfig;
 import com.github.alexthe666.alexsmobs.entity.EntitySeagull;
@@ -24,7 +25,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 public class AMISeagullSteal extends Goal {
     private final EntitySeagull seagull;
@@ -38,7 +39,7 @@ public class AMISeagullSteal extends Goal {
     }
 
     public boolean canUse() {
-        long worldTime = this.seagull.level().getGameTime() % 10L;
+        long worldTime = this.seagull.level().getGameTime() % AMIUtils.seconds(0.5F);
         if ((this.seagull.getNoActionTime() < 100 || worldTime == 0L) && !this.seagull.isSitting() && AMConfig.seagullStealing) {
             if ((this.seagull.getRandom().nextInt(12) == 0 || worldTime == 0L) && this.seagull.stealCooldown <= 0) {
                 if (this.seagull.getMainHandItem().isEmpty()) {
@@ -86,7 +87,7 @@ public class AMISeagullSteal extends Goal {
                     this.seagull.peck();
                     this.seagull.setItemInHand(InteractionHand.MAIN_HAND, copy);
                     this.fleeTime = 60;
-                    this.seagull.stealCooldown = 1500 + this.seagull.getRandom().nextInt(1500);
+                    this.seagull.stealCooldown = AMIUtils.seconds(75) + this.seagull.getRandom().nextInt(AMIUtils.seconds(75));
                     if (this.target instanceof ServerPlayer) {
                         AMAdvancementTriggerRegistry.SEAGULL_STEAL.trigger((ServerPlayer)this.target);
                     }
@@ -159,7 +160,7 @@ public class AMISeagullSteal extends Goal {
     }
 
     private boolean isBlacklisted(ItemStack stack) {
-        ResourceLocation loc = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        ResourceLocation loc = BuiltInRegistries.ITEM.getKey(stack.getItem());
         if (loc != null) {
             Iterator var3 = AMConfig.seagullStealingBlacklist.iterator();
 
@@ -195,7 +196,7 @@ public class AMISeagullSteal extends Goal {
         }
 
         if (!foods.isEmpty()) {
-            return (ItemStack)foods.get(foods.size() <= 1 ? 0 : this.seagull.getRandom().nextInt(foods.size() - 1));
+            return foods.get(this.seagull.getRandom().nextInt(foods.size()));
         } else {
             return ItemStack.EMPTY;
         }

@@ -1,19 +1,14 @@
 package com.crimsoncrips.alexsmobsinteraction.mixins.mobs.kangaroo;
 
+import com.crimsoncrips.alexsmobsinteraction.server.AMIAttachments;
 import com.crimsoncrips.alexsmobsinteraction.AlexsMobsInteraction;
-import com.crimsoncrips.alexsmobsinteraction.misc.AMIUtils;
-import com.crimsoncrips.alexsmobsinteraction.server.effect.AMIEffects;
 import com.github.alexthe666.alexsmobs.entity.EntityKangaroo;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.sugar.Local;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -42,8 +37,6 @@ public abstract class AMIKangaroo extends TamableAnimal {
 
     @Shadow public abstract ItemStack getItemBySlot(EquipmentSlot slotIn);
 
-    private static final EntityDataAccessor<Integer> TOTEM_INDEX = SynchedEntityData.defineId(EntityKangaroo.class, EntityDataSerializers.INT);
-
 
     protected AMIKangaroo(EntityType<? extends TamableAnimal> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
@@ -64,7 +57,7 @@ public abstract class AMIKangaroo extends TamableAnimal {
     }
 
     @Inject(method = "resetKangarooSlots", at = @At("TAIL"),remap = false)
-    private void registerGoals(CallbackInfo ci) {
+    private void alexsMobsInteraction$resetKangarooSlots(CallbackInfo ci) {
         if (!this.level().isClientSide && AlexsMobsInteraction.COMMON_CONFIG.ARMAMENTS_ENABLED.get()) {
             int totemIndex = -1;
             for (int i = 0; i < this.kangarooInventory.getContainerSize(); ++i) {
@@ -75,30 +68,18 @@ public abstract class AMIKangaroo extends TamableAnimal {
                     }
                 }
             }
-            this.entityData.set(TOTEM_INDEX, totemIndex);
+            AMIAttachments.setData(this, AMIAttachments.TOTEM_INDEX, totemIndex);
             updateClientInventory();
         }
 
     }
 
 
-    @Inject(method = "defineSynchedData", at = @At("TAIL"))
-    private void define(CallbackInfo ci) {
-        this.entityData.define(TOTEM_INDEX, Integer.valueOf(-1));
-    }
 
-    @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
-    private void add(CompoundTag compound, CallbackInfo ci) {
-        compound.putInt("TotemIndex", this.entityData.get(TOTEM_INDEX));
-    }
 
-    @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
-    private void read(CompoundTag compound, CallbackInfo ci) {
-        this.entityData.set(TOTEM_INDEX, compound.getInt("TotemInvIndex"));
-    }
 
-    @WrapWithCondition(method = "doHurtTarget", at = @At(value = "INVOKE", target = "Lcom/github/alexthe666/alexsmobs/entity/EntityKangaroo;damageItem(Lnet/minecraft/world/item/ItemStack;)V"))
-    private boolean aiStep(EntityKangaroo instance, ItemStack stack) {
+    @WrapWithCondition(method = "doHurtTarget", at = @At(value = "INVOKE", target = "Lcom/github/alexthe666/alexsmobs/entity/EntityKangaroo;damageItem(Lnet/minecraft/world/item/ItemStack;)V", remap = false))
+    private boolean alexsMobsInteraction$doHurtTarget(EntityKangaroo instance, ItemStack stack) {
         return !AlexsMobsInteraction.COMMON_CONFIG.ARMAMENTS_ENABLED.get() || stack.isDamageableItem();
     }
 
@@ -117,7 +98,7 @@ public abstract class AMIKangaroo extends TamableAnimal {
 
     @Unique
     private ItemStack getItemInOffHand(EquipmentSlot slot) {
-        int index = entityData.get(TOTEM_INDEX);
+        int index = AMIAttachments.getData(this, AMIAttachments.TOTEM_INDEX);
         return slot == EquipmentSlot.OFFHAND && index >= 0 ? kangarooInventory.getItem(index) : ItemStack.EMPTY;
     }
 

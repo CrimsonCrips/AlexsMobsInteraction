@@ -1,7 +1,6 @@
 package com.crimsoncrips.alexsmobsinteraction.client.layer;
 
-import com.github.alexmodguy.alexscaves.client.model.MineGuardianModel;
-import com.github.alexmodguy.alexscaves.client.render.ACRenderTypes;
+import com.crimsoncrips.alexsmobsinteraction.compat.ACClientCompat;
 import com.github.alexthe666.alexsmobs.ClientProxy;
 import com.github.alexthe666.alexsmobs.client.model.ModelSkelewag;
 import com.github.alexthe666.alexsmobs.client.render.RenderAnteater;
@@ -21,6 +20,7 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.fml.ModList;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 
@@ -36,7 +36,7 @@ public class SkelewagGlow extends RenderLayer<EntitySkelewag, ModelSkelewag> {
     @Override
     public void render(PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight, EntitySkelewag pLivingEntity, float pLimbSwing, float pLimbSwingAmount, float pPartialTick, float pAgeInTicks, float pNetHeadYaw, float pHeadPitch) {
         if (pLivingEntity.getVariant() == 2 || pLivingEntity.getVariant() == 3) {
-            VertexConsumer magmaGlow = pBuffer.getBuffer(ACRenderTypes.getEyesAlphaEnabled(TEXTURE_GLOW));
+            VertexConsumer magmaGlow = pBuffer.getBuffer(ModList.get().isLoaded("alexscaves") ? ACClientCompat.eyesAlphaEnabled(TEXTURE_GLOW) : RenderType.eyes(TEXTURE_GLOW));
             this.getParentModel().renderToBuffer(pPoseStack, magmaGlow, pPackedLight, LivingEntityRenderer.getOverlayCoords(pLivingEntity, 0), 1.0F, 1.0F, 1.0F, 1.0F);
 
 

@@ -6,21 +6,17 @@ import net.minecraftforge.network.NetworkEvent;
 
 import java.util.function.Supplier;
 
-public class AlterPacket {
+public record AlterPacket() {
 
-    public void encode(FriendlyByteBuf friendlyByteBuf) {
-        // Do nothing
+    public void encode(FriendlyByteBuf buf) {
     }
 
-    public static AlterPacket decode(FriendlyByteBuf friendlyByteBuf) {
+    public static AlterPacket decode(FriendlyByteBuf buf) {
         return new AlterPacket();
     }
 
-    public void handle(Supplier<NetworkEvent.Context> contextSupplier) {
-        NetworkEvent.Context context = contextSupplier.get();
-        context.enqueueWork(() -> {
-            AMIRendering.ALTER_PROGRESS = 1.0F;
-        });
-        context.setPacketHandled(true);
+    public static void handle(AlterPacket packet, Supplier<NetworkEvent.Context> context) {
+        context.get().enqueueWork(() -> AMIRendering.ALTER_PROGRESS = 1.0F);
+        context.get().setPacketHandled(true);
     }
 }

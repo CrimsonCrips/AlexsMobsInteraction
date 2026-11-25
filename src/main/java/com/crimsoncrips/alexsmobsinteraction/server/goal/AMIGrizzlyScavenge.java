@@ -1,7 +1,7 @@
 package com.crimsoncrips.alexsmobsinteraction.server.goal;
 
 import com.crimsoncrips.alexsmobsinteraction.AlexsMobsInteraction;
-import com.crimsoncrips.alexsmobsinteraction.misc.interfaces.GrizzlyExtras;
+import com.crimsoncrips.alexsmobsinteraction.server.AMIAttachments;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexthe666.alexsmobs.entity.EntityGrizzlyBear;
 import com.github.alexthe666.alexsmobs.misc.AMTagRegistry;
@@ -14,12 +14,19 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.event.ForgeEventFactory;
+import com.crimsoncrips.alexsmobsinteraction.misc.AMIUtils;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 
+
 public class AMIGrizzlyScavenge extends MoveToBlockGoal {
+
+    public static final int SCAVENGE_HUNGER = AMIUtils.seconds(200);
+    private static final int SEARCH_DELAY = AMIUtils.seconds(25);
+    private static final int SEARCH_DELAY_RANDOM = AMIUtils.seconds(10);
 
     EntityGrizzlyBear grizzlyBear;
     private boolean reachedTarget;
@@ -31,8 +38,7 @@ public class AMIGrizzlyScavenge extends MoveToBlockGoal {
 
     @Override
     public boolean canContinueToUse() {
-        GrizzlyExtras beatInterface = (((GrizzlyExtras)grizzlyBear));
-        return this.isValidTarget(this.mob.level(), this.blockPos) && !grizzlyBear.isTame() && !grizzlyBear.isBaby() && !grizzlyBear.isHoneyed() && !grizzlyBear.isEating() && beatInterface.getNoHoney() >= 4000;
+        return this.isValidTarget(this.mob.level(), this.blockPos) && !grizzlyBear.isTame() && !grizzlyBear.isBaby() && !grizzlyBear.isHoneyed() && !grizzlyBear.isEating() && AMIAttachments.getData(grizzlyBear, AMIAttachments.NO_HONEY) >= SCAVENGE_HUNGER;
     }
 
     @Override
@@ -42,7 +48,7 @@ public class AMIGrizzlyScavenge extends MoveToBlockGoal {
             return false;
         } else {
             this.nextStartTick = this.nextStartTick(this.mob);
-            return this.findNearestBlock() && this.canContinueToUse();
+            return ForgeEventFactory.getMobGriefingEvent(grizzlyBear.level(), grizzlyBear) && this.findNearestBlock() && this.canContinueToUse();
         }
     }
 
@@ -115,6 +121,6 @@ public class AMIGrizzlyScavenge extends MoveToBlockGoal {
     }
 
     protected int nextStartTick(PathfinderMob mob) {
-        return reducedTickDelay(500 + grizzlyBear.getRandom().nextInt(200));
+        return reducedTickDelay(SEARCH_DELAY + grizzlyBear.getRandom().nextInt(SEARCH_DELAY_RANDOM));
     }
 }
